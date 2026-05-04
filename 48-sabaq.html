@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaktiv Animatsiyali Kartalar</title>
+    <style>
+        /* Asosiy sahifa dizayni */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #0f172a; /* To'q zamonaviy fon */
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            width: 800px;
+            height: 400px;
+        }
+
+        /* Umumiy karta stili */
+        .card {
+            width: 220px;
+            height: 320px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            position: absolute;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); /* Elastik animatsiya */
+            user-select: none;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Karta ranglari (Gradient) */
+        .card-1 { 
+            background: linear-gradient(135deg, #FF0080 0%, #7928CA 100%); 
+            box-shadow: 0 10px 30px rgba(121, 40, 202, 0.5);
+        }
+
+        .card-2 { 
+            background: linear-gradient(135deg, #0070f3 0%, #00dfd8 100%); 
+            box-shadow: 0 10px 30px rgba(0, 112, 243, 0.4);
+        }
+
+        .card-3 { 
+            background: linear-gradient(135deg, #F53939 0%, #FFCC33 100%); 
+            box-shadow: 0 10px 30px rgba(245, 57, 57, 0.4);
+        }
+
+        /* Ko'rsatma matni */
+        .instruction {
+            margin-top: 40px;
+            color: #94a3b8;
+            font-size: 18px;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        b {
+            color: #fff;
+            background: #334155;
+            padding: 2px 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Kartalar boshlang'ich tartibda -->
+    <div id="card2" class="card card-2">2</div>
+    <div id="card1" class="card card-1">1</div>
+    <div id="card3" class="card card-3">3</div>
+</div>
+
+<div class="instruction">
+    
+</div>
+
+<script>
+    // Pozitsiya koordinatalari
+    const pos = {
+        left:   { x: "-260px", scale: "0.9", z: 1, opacity: 0.7 },
+        center: { x: "0px",    scale: "1.1", z: 10, opacity: 1 },
+        right:  { x: "260px",  scale: "0.9", z: 1, opacity: 0.7 }
+    };
+
+    // DOM elementlarini olish
+    let cards = {
+        left:   document.getElementById('card2'),
+        center: document.getElementById('card1'),
+        right:  document.getElementById('card3')
+    };
+
+    // Kartalarni ekrandagi o'rnini yangilovchi funksiya
+    function render() {
+        // Chap karta
+        cards.left.style.transform = `translateX(${pos.left.x}) scale(${pos.left.scale})`;
+        cards.left.style.zIndex = pos.left.z;
+        cards.left.style.opacity = pos.left.opacity;
+
+        // Markaziy karta
+        cards.center.style.transform = `translateX(${pos.center.x}) scale(${pos.center.scale})`;
+        cards.center.style.zIndex = pos.center.z;
+        cards.center.style.opacity = pos.center.opacity;
+
+        // O'ng karta
+        cards.right.style.transform = `translateX(${pos.right.x}) scale(${pos.right.scale})`;
+        cards.right.style.zIndex = pos.right.z;
+        cards.right.style.opacity = pos.right.opacity;
+    }
+
+    // Tugma bosilishini tinglash
+    document.addEventListener('keydown', (e) => {
+        if (e.key === "ArrowLeft") {
+            // Chap strelka: Markaz va Chap o'rnini almashtiradi
+            let temp = cards.center;
+            cards.center = cards.left;
+            cards.left = temp;
+            render();
+        } 
+        else if (e.key === "ArrowRight") {
+            // O'ng strelka: Markaz va O'ng o'rnini almashtiradi
+            let temp = cards.center;
+            cards.center = cards.right;
+            cards.right = temp;
+            render();
+        }
+    });
+
+    // Sahifa yuklanganda birinchi marta chizish
+    render();
+</script>
+
+</body>
+</html>
